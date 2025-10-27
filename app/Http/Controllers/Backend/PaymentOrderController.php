@@ -72,41 +72,95 @@ class PaymentOrderController extends BaseController
 
     public function saveUpdate(Request $request)
     {
-       // dd($request->all());
-        $data = array();
-        $validation = $this->ordPmtRepo->checkRequestValidity($request);
-        if (!$validation["isValidationSuccess"]) {
-            return response()->json(['status' => false, 'message' => 'Validation failed', 'error' => $validation["error"]], 400);
-        }
+        // dd($request->all());
         try {
-            $id                             = $request->input('id');
-            $data['customer_id']            = $request->input('customer_id');
-            $data['supplier_id']            = $request->input('supplier_id');
-            $data['other_rate']               = $request->input('other_rate')??0.00;
-            $data['other_amount']           = $request->input('total_other_amount')??0.00;
-            $data['bdt_rate']               = $request->input('bdt_rate')??0.00;
-            $data['bdt_amount']             = $request->input('total_bdt_amount')??0.00;
-            $data['customer_paid_amount']   = $request->input('customer_paid_amount')??0.00;
-            $data['customer_due_amount']    = $request->input('customer_due_amount')??0.00;
-            $data['customer_payment_method_id'] = $request->input('customer_payment_method');
-            $data['customer_due_pay_amount']    = $request->input('customer_due_pay_amount')??0.00;
-            $data['customer_ac_no']             = $request->input('customer_account_no');
-            $data['supplier_paid_amount']       = $request->input('supplier_paid_amount')??0.00;
-            $data['supplier_due_amount']        = $request->input('supplier_due_amount')??0.00;
-            $data['supplier_due_pay_amount']    = $request->input('supplier_due_pay_amount')??0.00;
-            $data['supplier_ac_no']             = $request->input('supplier_account_no');
-            $data['supplier_payment_method_id'] = $request->input('supplier_payment_method');
+            // Check if request has arrays (multiple rows in flat array format)
+            $customerBdtRate = $request->input('customer_bdt_rate', []);
 
-            $data['invoice_no']                 = $request->input('invoice_no')?$request->input('invoice_no'):$this->random_token();
-            $data['branch_id']                  = auth()->user()->branch_id;
-            (!empty($id)) ? $this->ordPmtRepo->update($id, $data) : $this->ordPmtRepo->save($data);
-            return response()->json([
-                'status'    => 'success',
-                'message'   => (isset($id))?'Payment has been successfully updated.':'Payment has been successfully saved.',
-                'redirect_url' => route('payment-order') // Example URL you want to redirect to
-            ]);
+            if (is_array($customerBdtRate) && count($customerBdtRate) > 0) {
+                // Handle multiple rows submission (data comes as flat arrays)
+                $savedCount = 0;
+                $errors = [];
+
+                // Get all field arrays
+                $customerBdtRates           = $request->input('customer_bdt_rate', []);
+                $customerRinggitRates       = $request->input('customer_ringgit_rate', []);
+                $supplierBdtRates           = $request->input('supplier_bdt_rate', []);
+                $supplierRinggitRates       = $request->input('supplier_ringgit_rate', []);
+                $customerTotalRinggits      = $request->input('customer_total_ringgit', []);
+                $customerTotalBdts          = $request->input('customer_total_bdt', []);
+                $supplierTotalRinggits      = $request->input('supplier_total_ringgit', []);
+                $supplierTotalBdts          = $request->input('supplier_total_bdt', []);
+                $customerIds                = $request->input('customer_id', []);
+                $supplierIds                = $request->input('supplier_id', []);
+                $customerPaidAmounts        = $request->input('customer_paid_amount', []);
+                $supplierPaidAmounts        = $request->input('supplier_paid_amount', []);
+                $customerDueAmounts         = $request->input('customer_due_amount', []);
+                $supplierDueAmounts         = $request->input('supplier_due_amount', []);
+                $customerPaymentMethods     = $request->input('customer_payment_method', []);
+                $supplierPaymentMethods     = $request->input('supplier_payment_method', []);
+                $customerAccountNos         = $request->input('customer_account_no', []);
+                $supplierAccountNos         = $request->input('supplier_account_no', []);
+
+                // Loop through each row index
+                $rowCount = count($customerBdtRates);
+
+                for ($i = 0; $i < $rowCount; $i++) {
+                    // Reconstruct data for each row
+                    $data = [
+                        'customer_id'                   => $customerIds[$i] ?? 0,
+                        'supplier_id'                   => $supplierIds[$i] ?? 0,
+                        'customer_bdt_rate'             => $customerBdtRates[$i] ?? 0.00,
+                        'customer_bdt_amount'           => $customerTotalBdts[$i] ?? 0.00,
+                        'customer_other_rate'           => $customerRinggitRates[$i] ?? 0.00,
+                        'customer_other_amount'         => $customerTotalRinggits[$i] ?? 0.00,
+                        'customer_paid_amount'          => $customerPaidAmounts[$i] ?? 0.00,
+                        'customer_due_amount'           => $customerDueAmounts[$i] ?? 0.00,
+                        'customer_payment_method_id'    => $customerPaymentMethods[$i] ?? 0,
+                        'customer_ac_no'                => $customerAccountNos[$i] ?? '',
+                        'customer_due_pay_amount'       => 0.00,
+                        'supplier_bdt_rate'             => $supplierBdtRates[$i] ?? 0.00,
+                        'supplier_bdt_amount'           => $supplierTotalBdts[$i] ?? 0.00,
+                        'supplier_other_rate'           => $supplierRinggitRates[$i] ?? 0.00,
+                        'supplier_other_amount'         => $supplierTotalRinggits[$i] ?? 0.00,
+                        'supplier_paid_amount'          => $supplierPaidAmounts[$i] ?? 0.00,
+                        'supplier_due_amount'           => $supplierDueAmounts[$i] ?? 0.00,
+                        'supplier_payment_method_id'    => $supplierPaymentMethods[$i] ?? 0,
+                        'supplier_ac_no'                => $supplierAccountNos[$i] ?? '',
+                        'supplier_due_pay_amount'       => 0.00,
+                        'invoice_no'                    => $this->random_token(),
+                        'branch_id'                     => auth()->user()->branch_id,
+                    ];
+
+                    // Skip rows where both customer and supplier are not selected
+//                    if (($data['customer_id'] == 0 || $data['customer_id'] == '0') &&
+//                        ($data['supplier_id'] == 0 || $data['supplier_id'] == '0')) {
+//                        continue;
+//                    }
+
+                    // Save each row
+                    try {
+                        $this->ordPmtRepo->save($data);
+                        $savedCount++;
+                    } catch (\Exception $e) {
+                        $errors[] = "Row " . ($i + 1) . ": " . $e->getMessage();
+                    }
+                }
+
+                if ($savedCount > 0) {
+                    return redirect('payment-order')->with('success', "{$savedCount} payment order(s) have been successfully saved.");
+                } else {
+                    $errorMsg = 'No valid payment orders to save. Please fill in at least customer or supplier information.';
+                    if (!empty($errors)) {
+                        $errorMsg .= ' Errors: ' . implode(', ', $errors);
+                    }
+                    return redirect('payment-order')->with('error', $errorMsg);
+                }
+            } else {
+                return redirect('payment-order')->with('error', 'No payment data received.');
+            }
         } catch (\Exception $e) {
-            dd($e);
+            return redirect('payment-order')->with('error', 'An error occurred: ' . $e->getMessage());
         }
     }
 
