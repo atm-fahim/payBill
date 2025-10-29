@@ -707,13 +707,13 @@
                             <input type="text" class="input-table-field customer-total-ringgit" name="customer_total_ringgit[]" data-row="${rowCount}" placeholder="0.00">
                         </td>
                         <td>
-                            <input type="text" class="input-table-field customer-total-bdt" name="customer_total_bdt[]" data-row="${rowCount}" placeholder="0.00" readonly>
+                            <input type="text" class="input-table-field customer-total-bdt" name="customer_total_bdt[]" data-row="${rowCount}" placeholder="0.00">
                         </td>
                         <td>
                             <input type="text" class="input-table-field supplier-total-ringgit" name="supplier_total_ringgit[]" data-row="${rowCount}" placeholder="0.00">
                         </td>
                         <td>
-                            <input type="text" class="input-table-field supplier-total-bdt" name="supplier_total_bdt[]" data-row="${rowCount}" placeholder="0.00" readonly>
+                            <input type="text" class="input-table-field supplier-total-bdt" name="supplier_total_bdt[]" data-row="${rowCount}" placeholder="0.00">
                         </td>
                         <td>
                             <select class="input-table-field select-customer" name="customer_id[]" data-row="${rowCount}">
@@ -770,13 +770,51 @@
                 const row = $(`tr[data-row="${rowNum}"]`);
 
                 // Calculate Customer Total BDT when customer ringgit or rate changes
-                row.find('.customer-total-ringgit, .customer-bdt-rate').on('input change', function() {
+                row.find('.customer-total-ringgit').on('input', function() {
                     calculateCustomerBDT(rowNum);
                 });
 
-                // Calculate Supplier Total BDT when supplier ringgit or rate changes
-                row.find('.supplier-total-ringgit, .supplier-bdt-rate').on('input change', function() {
+                // Calculate Customer Total Ringgit when customer BDT changes
+                row.find('.customer-total-bdt').on('input', function() {
+                    calculateCustomerRinggit(rowNum);
+                });
+
+                // When BDT rate changes, calculate based on which field has a value
+                row.find('.customer-bdt-rate').on('change', function() {
+                    const row = $(`tr[data-row="${rowNum}"]`);
+                    const ringgitVal = parseFloat(row.find('.customer-total-ringgit').val()) || 0;
+                    const bdtVal = parseFloat(row.find('.customer-total-bdt').val()) || 0;
+                    
+                    // If ringgit has value, calculate BDT; if BDT has value, calculate Ringgit
+                    if (ringgitVal > 0) {
+                        calculateCustomerBDT(rowNum);
+                    } else if (bdtVal > 0) {
+                        calculateCustomerRinggit(rowNum);
+                    }
+                });
+
+                // Calculate Supplier Total BDT when supplier ringgit changes
+                row.find('.supplier-total-ringgit').on('input', function() {
                     calculateSupplierBDT(rowNum);
+                });
+
+                // Calculate Supplier Total Ringgit when supplier BDT changes
+                row.find('.supplier-total-bdt').on('input', function() {
+                    calculateSupplierRinggit(rowNum);
+                });
+
+                // When Supplier BDT rate changes, calculate based on which field has a value
+                row.find('.supplier-bdt-rate').on('change', function() {
+                    const row = $(`tr[data-row="${rowNum}"]`);
+                    const ringgitVal = parseFloat(row.find('.supplier-total-ringgit').val()) || 0;
+                    const bdtVal = parseFloat(row.find('.supplier-total-bdt').val()) || 0;
+                    
+                    // If ringgit has value, calculate BDT; if BDT has value, calculate Ringgit
+                    if (ringgitVal > 0) {
+                        calculateSupplierBDT(rowNum);
+                    } else if (bdtVal > 0) {
+                        calculateSupplierRinggit(rowNum);
+                    }
                 });
 
                 // Calculate Customer Due Amount when paid amount changes
@@ -802,11 +840,28 @@
                 const totalRinggit = parseFloat(row.find('.customer-total-ringgit').val()) || 0;
                 const bdtRate = parseFloat(row.find('.customer-bdt-rate').val()) || 0;
 
-                const totalBDT = totalRinggit * bdtRate;
-                row.find('.customer-total-bdt').val(totalBDT.toFixed(2));
+                if (bdtRate > 0 && totalRinggit > 0) {
+                    const totalBDT = totalRinggit * bdtRate;
+                    row.find('.customer-total-bdt').val(totalBDT.toFixed(2));
 
-                // Recalculate due amount
-                calculateCustomerDue(rowNum);
+                    // Recalculate due amount
+                    calculateCustomerDue(rowNum);
+                }
+            }
+
+            // Calculate Customer Total Ringgit Amount from BDT
+            function calculateCustomerRinggit(rowNum) {
+                const row = $(`tr[data-row="${rowNum}"]`);
+                const totalBDT = parseFloat(row.find('.customer-total-bdt').val()) || 0;
+                const bdtRate = parseFloat(row.find('.customer-bdt-rate').val()) || 0;
+
+                if (bdtRate > 0 && totalBDT > 0) {
+                    const totalRinggit = totalBDT / bdtRate;
+                    row.find('.customer-total-ringgit').val(totalRinggit.toFixed(2));
+
+                    // Recalculate due amount
+                    calculateCustomerDue(rowNum);
+                }
             }
 
             // Calculate Supplier Total BDT Amount
@@ -815,11 +870,28 @@
                 const totalRinggit = parseFloat(row.find('.supplier-total-ringgit').val()) || 0;
                 const bdtRate = parseFloat(row.find('.supplier-bdt-rate').val()) || 0;
 
-                const totalBDT = totalRinggit * bdtRate;
-                row.find('.supplier-total-bdt').val(totalBDT.toFixed(2));
+                if (bdtRate > 0 && totalRinggit > 0) {
+                    const totalBDT = totalRinggit * bdtRate;
+                    row.find('.supplier-total-bdt').val(totalBDT.toFixed(2));
 
-                // Recalculate due amount
-                calculateSupplierDue(rowNum);
+                    // Recalculate due amount
+                    calculateSupplierDue(rowNum);
+                }
+            }
+
+            // Calculate Supplier Total Ringgit Amount from BDT
+            function calculateSupplierRinggit(rowNum) {
+                const row = $(`tr[data-row="${rowNum}"]`);
+                const totalBDT = parseFloat(row.find('.supplier-total-bdt').val()) || 0;
+                const bdtRate = parseFloat(row.find('.supplier-bdt-rate').val()) || 0;
+
+                if (bdtRate > 0 && totalBDT > 0) {
+                    const totalRinggit = totalBDT / bdtRate;
+                    row.find('.supplier-total-ringgit').val(totalRinggit.toFixed(2));
+
+                    // Recalculate due amount
+                    calculateSupplierDue(rowNum);
+                }
             }
 
             // Calculate Customer Due Amount
