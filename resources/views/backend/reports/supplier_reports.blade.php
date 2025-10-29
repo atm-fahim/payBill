@@ -969,18 +969,18 @@
                 <td>{{$v_src_value->supplier_name}}</td>
                 <td>{{$v_src_value->invoice_no}}</td>
                 <td>{{$v_src_value->supplier_ac_no}}</td>
-                <td>{{$v_src_value->bdt_rate}}</td>
-                <td>{{$v_src_value->bdt_amount}}</td>
-                <td>{{$v_src_value->other_rate}}</td>
-                <td>{{$v_src_value->other_amount}}</td>
+                <td>{{$v_src_value->supplier_bdt_rate}}</td>
+                <td>{{$v_src_value->supplier_bdt_amount}}</td>
+                <td>{{$v_src_value->supplier_other_rate}}</td>
+                <td>{{$v_src_value->supplier_other_amount}}</td>
                 <td>{{$v_src_value->supplier_paid_amount}}</td>
                 <td>{{$v_src_value->supplier_due_amount}}</td>
                 <td>{{$v_src_value->supplier_method_name}}</td>
                 <td class="no-print">
-                    <button onclick="previewInvoice('{{$v_src_value->invoice_no}}', '{{$v_src_value->supplier_name}}', '{{$v_src_value->supplier_ac_no}}', '{{$v_src_value->bdt_rate}}', '{{$v_src_value->bdt_amount}}', '{{$v_src_value->other_rate}}', '{{$v_src_value->other_amount}}', '{{$v_src_value->supplier_paid_amount}}', '{{$v_src_value->supplier_due_amount}}', '{{$v_src_value->supplier_method_name}}')" class="btn btn-sm btn-invoice-preview" title="Preview Invoice">
+                    <button onclick="previewInvoice('{{$v_src_value->invoice_no}}', '{{$v_src_value->supplier_name}}', '{{$v_src_value->supplier_ac_no}}', '{{$v_src_value->supplier_bdt_rate}}', '{{$v_src_value->supplier_bdt_amount}}', '{{$v_src_value->supplier_other_rate}}', '{{$v_src_value->supplier_other_amount}}', '{{$v_src_value->supplier_paid_amount}}', '{{$v_src_value->supplier_due_amount}}', '{{$v_src_value->supplier_method_name}}')" class="btn btn-sm btn-invoice-preview" title="Preview Invoice">
                         <i class="bx bx-show"></i>
                     </button>
-                    <button onclick="printInvoice('{{$v_src_value->invoice_no}}', '{{$v_src_value->supplier_name}}', '{{$v_src_value->supplier_ac_no}}', '{{$v_src_value->bdt_rate}}', '{{$v_src_value->bdt_amount}}', '{{$v_src_value->other_rate}}', '{{$v_src_value->other_amount}}', '{{$v_src_value->supplier_paid_amount}}', '{{$v_src_value->supplier_due_amount}}', '{{$v_src_value->supplier_method_name}}')" class="btn btn-sm btn-invoice-print" title="Print Invoice">
+                    <button onclick="printInvoice('{{$v_src_value->invoice_no}}', '{{$v_src_value->supplier_name}}', '{{$v_src_value->supplier_ac_no}}', '{{$v_src_value->supplier_bdt_rate}}', '{{$v_src_value->supplier_bdt_amount}}', '{{$v_src_value->supplier_other_rate}}', '{{$v_src_value->supplier_other_amount}}', '{{$v_src_value->supplier_paid_amount}}', '{{$v_src_value->supplier_due_amount}}', '{{$v_src_value->supplier_method_name}}')" class="btn btn-sm btn-invoice-print" title="Print Invoice">
                         <i class="bx bx-printer"></i>
                     </button>
                 </td>
@@ -992,10 +992,10 @@
             @if($searchInfo && $searchInfo->count() > 0)
             <tr>
                 <td colspan="4" class="text-end"><strong>GRAND TOTAL:</strong></td>
-                <td><strong>{{ number_format($searchInfo->sum('bdt_rate'), 2) }}</strong></td>
-                <td><strong>{{ number_format($searchInfo->sum('bdt_amount'), 2) }}</strong></td>
-                <td><strong>{{ number_format($searchInfo->sum('other_rate'), 2) }}</strong></td>
-                <td><strong>{{ number_format($searchInfo->sum('other_amount'), 2) }}</strong></td>
+                <td><strong>{{ number_format($searchInfo->sum('supplier_bdt_rate'), 2) }}</strong></td>
+                <td><strong>{{ number_format($searchInfo->sum('supplier_bdt_amount'), 2) }}</strong></td>
+                <td><strong>{{ number_format($searchInfo->sum('supplier_other_rate'), 2) }}</strong></td>
+                <td><strong>{{ number_format($searchInfo->sum('supplier_other_amount'), 2) }}</strong></td>
                 <td><strong>{{ number_format($searchInfo->sum('supplier_paid_amount'), 2) }}</strong></td>
                 <td><strong>{{ number_format($searchInfo->sum('supplier_due_amount'), 2) }}</strong></td>
                 <td></td>
@@ -1065,13 +1065,13 @@
                     <tr style="border-bottom: 1px solid #e5e7eb;">
                         <td style="padding: 15px 12px; color: #334155; font-size: 0.95rem;"><strong>BDT Payment</strong></td>
                         <td style="padding: 15px 12px; text-align: center; color: #334155; font-size: 0.95rem;">
-                            ৳ <span id="inv_bdt_rate"></span>
+                            ৳ <span id="inv_supplier_bdt_rate"></span>
                         </td>
                         <td style="padding: 15px 12px; text-align: right; color: #334155; font-size: 0.95rem;">
-                            ৳ <span id="inv_bdt_rate_copy"></span>
+                            ৳ <span id="inv_supplier_bdt_rate_copy"></span>
                         </td>
                         <td style="padding: 15px 12px; text-align: right; color: #1f2937; font-weight: 600; font-size: 0.95rem;">
-                            ৳ <span id="inv_bdt_amount"></span>
+                            ৳ <span id="inv_supplier_bdt_amount"></span>
                         </td>
                     </tr>
                     <tr style="border-bottom: 1px solid #e5e7eb;">
@@ -1291,9 +1291,9 @@
         document.getElementById('inv_account_no').textContent = accountNo;
 
         // Populate rate and amount fields
-        document.getElementById('inv_bdt_rate').textContent = formatNumber(bdtRate);
-        document.getElementById('inv_bdt_rate_copy').textContent = formatNumber(bdtRate);
-        document.getElementById('inv_bdt_amount').textContent = formatNumber(bdtAmount);
+        document.getElementById('inv_supplier_bdt_rate').textContent = formatNumber(bdtRate);
+        document.getElementById('inv_supplier_bdt_rate_copy').textContent = formatNumber(bdtRate);
+        document.getElementById('inv_supplier_bdt_amount').textContent = formatNumber(bdtAmount);
 
         document.getElementById('inv_ringgit_rate').textContent = formatNumber(ringgitRate);
         document.getElementById('inv_ringgit_rate_copy').textContent = formatNumber(ringgitRate);
@@ -1351,9 +1351,9 @@
         document.getElementById('inv_account_no').textContent = accountNo;
 
         // Populate rate and amount fields
-        document.getElementById('inv_bdt_rate').textContent = formatNumber(bdtRate);
-        document.getElementById('inv_bdt_rate_copy').textContent = formatNumber(bdtRate);
-        document.getElementById('inv_bdt_amount').textContent = formatNumber(bdtAmount);
+        document.getElementById('inv_supplier_bdt_rate').textContent = formatNumber(bdtRate);
+        document.getElementById('inv_supplier_bdt_rate_copy').textContent = formatNumber(bdtRate);
+        document.getElementById('inv_supplier_bdt_amount').textContent = formatNumber(bdtAmount);
 
         document.getElementById('inv_ringgit_rate').textContent = formatNumber(ringgitRate);
         document.getElementById('inv_ringgit_rate_copy').textContent = formatNumber(ringgitRate);

@@ -464,7 +464,7 @@
         body:not(.printing-invoice) .report-table {
             min-width: 100% !important;
         }
-        
+
         /* Ensure br tags work in headers */
         body:not(.printing-invoice) .PrintReports thead th br {
             display: block !important;
@@ -545,60 +545,60 @@
             size: landscape;
             margin: 0.6cm;
         }
-        
+
         /* Optimize column widths for PrintReports - Total 100% */
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(1) { 
-            width: 3% !important; 
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(1) {
+            width: 3% !important;
             min-width: 3% !important;
         } /* SL */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(2) { 
-            width: 14% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(2) {
+            width: 14% !important;
             min-width: 14% !important;
         } /* Customer Name */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(3) { 
-            width: 10% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(3) {
+            width: 10% !important;
             min-width: 10% !important;
         } /* Invoice No */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(4) { 
-            width: 10% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(4) {
+            width: 10% !important;
             min-width: 10% !important;
         } /* Account No */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(5) { 
-            width: 8% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(5) {
+            width: 8% !important;
             min-width: 8% !important;
         } /* BDT Rate */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(6) { 
-            width: 10% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(6) {
+            width: 10% !important;
             min-width: 10% !important;
         } /* BDT Amount */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(7) { 
-            width: 8% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(7) {
+            width: 8% !important;
             min-width: 8% !important;
         } /* Ringgit Rate */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(8) { 
-            width: 10% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(8) {
+            width: 10% !important;
             min-width: 10% !important;
         } /* Ringgit Amount */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(9) { 
-            width: 9% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(9) {
+            width: 9% !important;
             min-width: 9% !important;
         } /* Pad Amount */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(10) { 
-            width: 9% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(10) {
+            width: 9% !important;
             min-width: 9% !important;
         } /* Due Amount */
-        
-        body:not(.printing-invoice) .PrintReports thead th:nth-child(11) { 
-            width: 9% !important; 
+
+        body:not(.printing-invoice) .PrintReports thead th:nth-child(11) {
+            width: 9% !important;
             min-width: 9% !important;
         } /* Payment Method */
 
@@ -622,7 +622,7 @@
         body:not(.printing-invoice) .PrintReports tfoot td:nth-child(9) { width: 9% !important; }
         body:not(.printing-invoice) .PrintReports tfoot td:nth-child(10) { width: 9% !important; }
         body:not(.printing-invoice) .PrintReports tfoot td:nth-child(11) { width: 9% !important; }
-        
+
         /* Force all 11 columns to be visible */
         body:not(.printing-invoice) .PrintReports thead th,
         body:not(.printing-invoice) .PrintReports tbody td,
@@ -644,7 +644,7 @@
             opacity: 1 !important;
             max-width: none !important;
         }
-        
+
         /* Only hide the Action column (12th column) */
         body:not(.printing-invoice) .PrintReports thead th:nth-child(12),
         body:not(.printing-invoice) .PrintReports tbody td:nth-child(12),
@@ -1008,18 +1008,18 @@
                 <td>{{$v_src_value->customer_name}}</td>
                 <td>{{$v_src_value->invoice_no}}</td>
                 <td>{{$v_src_value->customer_ac_no}}</td>
-                <td>{{$v_src_value->bdt_rate}}</td>
-                <td>{{$v_src_value->bdt_amount}}</td>
-                <td>{{$v_src_value->other_rate}}</td>
-                <td>{{$v_src_value->other_amount}}</td>
+                <td>{{$v_src_value->customer_bdt_rate}}</td>
+                <td>{{$v_src_value->customer_bdt_amount}}</td>
+                <td>{{$v_src_value->customer_other_rate}}</td>
+                <td>{{$v_src_value->customer_other_amount}}</td>
                 <td>{{$v_src_value->customer_paid_amount}}</td>
                 <td>{{$v_src_value->customer_due_amount}}</td>
                 <td>{{$v_src_value->customer_method_name}}</td>
                 <td class="no-print">
-                    <button onclick="previewInvoice('{{$v_src_value->invoice_no}}', '{{$v_src_value->customer_name}}', '{{$v_src_value->customer_ac_no}}', '{{$v_src_value->bdt_rate}}', '{{$v_src_value->bdt_amount}}', '{{$v_src_value->other_rate}}', '{{$v_src_value->other_amount}}', '{{$v_src_value->customer_paid_amount}}', '{{$v_src_value->customer_due_amount}}', '{{$v_src_value->customer_method_name}}')" class="btn btn-sm btn-invoice-preview" title="Preview Invoice">
+                    <button onclick="previewInvoice('{{$v_src_value->invoice_no}}', '{{$v_src_value->customer_name}}', '{{$v_src_value->customer_ac_no}}', '{{$v_src_value->customer_bdt_rate}}', '{{$v_src_value->customer_bdt_amount}}', '{{$v_src_value->customer_other_rate}}', '{{$v_src_value->customer_other_amount}}', '{{$v_src_value->customer_paid_amount}}', '{{$v_src_value->customer_due_amount}}', '{{$v_src_value->customer_method_name}}')" class="btn btn-sm btn-invoice-preview" title="Preview Invoice">
                         <i class="bx bx-show"></i>
                     </button>
-                    <button onclick="printInvoice('{{$v_src_value->invoice_no}}', '{{$v_src_value->customer_name}}', '{{$v_src_value->customer_ac_no}}', '{{$v_src_value->bdt_rate}}', '{{$v_src_value->bdt_amount}}', '{{$v_src_value->other_rate}}', '{{$v_src_value->other_amount}}', '{{$v_src_value->customer_paid_amount}}', '{{$v_src_value->customer_due_amount}}', '{{$v_src_value->customer_method_name}}')" class="btn btn-sm btn-invoice-print" title="Print Invoice">
+                    <button onclick="printInvoice('{{$v_src_value->invoice_no}}', '{{$v_src_value->customer_name}}', '{{$v_src_value->customer_ac_no}}', '{{$v_src_value->customer_bdt_rate}}', '{{$v_src_value->customer_bdt_amount}}', '{{$v_src_value->customer_other_rate}}', '{{$v_src_value->customer_other_amount}}', '{{$v_src_value->customer_paid_amount}}', '{{$v_src_value->customer_due_amount}}', '{{$v_src_value->customer_method_name}}')" class="btn btn-sm btn-invoice-print" title="Print Invoice">
                         <i class="bx bx-printer"></i>
                     </button>
                 </td>
@@ -1039,10 +1039,10 @@
             @if($searchInfo && $searchInfo->count() > 0)
             <tr>
                 <td colspan="4" class="text-end"><strong>GRAND TOTAL:</strong></td>
-                <td><strong>{{ number_format($searchInfo->sum('bdt_rate'), 2) }}</strong></td>
-                <td><strong>{{ number_format($searchInfo->sum('bdt_amount'), 2) }}</strong></td>
-                <td><strong>{{ number_format($searchInfo->sum('other_rate'), 2) }}</strong></td>
-                <td><strong>{{ number_format($searchInfo->sum('other_amount'), 2) }}</strong></td>
+                <td><strong>{{ number_format($searchInfo->sum('customer_bdt_rate'), 2) }}</strong></td>
+                <td><strong>{{ number_format($searchInfo->sum('customer_bdt_amount'), 2) }}</strong></td>
+                <td><strong>{{ number_format($searchInfo->sum('customer_other_rate'), 2) }}</strong></td>
+                <td><strong>{{ number_format($searchInfo->sum('customer_other_amount'), 2) }}</strong></td>
                 <td><strong>{{ number_format($searchInfo->sum('customer_paid_amount'), 2) }}</strong></td>
                 <td><strong>{{ number_format($searchInfo->sum('customer_due_amount'), 2) }}</strong></td>
                 <td></td>
@@ -1067,7 +1067,7 @@
                     <p style="margin: 3px 0; color: #6b7280; font-size: 0.95rem;">Phone: (123) 456-7890</p>
                     <p style="margin: 3px 0; color: #6b7280; font-size: 0.95rem;">Email: info@company.com</p>
                 </div>
-                
+
                 <!-- Invoice Title and Details -->
                 <div style="text-align: right;">
                     <h1 style="color: #14b8a6; margin: 0 0 20px 0; font-size: 2.5rem; font-weight: 700;">INVOICE</h1>
@@ -1112,13 +1112,13 @@
                     <tr style="border-bottom: 1px solid #e5e7eb;">
                         <td style="padding: 15px 12px; color: #334155; font-size: 0.95rem;"><strong>BDT Payment</strong></td>
                         <td style="padding: 15px 12px; text-align: center; color: #334155; font-size: 0.95rem;">
-                            ৳ <span id="inv_bdt_rate"></span>
+                            ৳ <span id="inv_customer_bdt_rate"></span>
                         </td>
                         <td style="padding: 15px 12px; text-align: right; color: #334155; font-size: 0.95rem;">
-                            ৳ <span id="inv_bdt_rate_copy"></span>
+                            ৳ <span id="inv_customer_bdt_rate_copy"></span>
                         </td>
                         <td style="padding: 15px 12px; text-align: right; color: #1f2937; font-weight: 600; font-size: 0.95rem;">
-                            ৳ <span id="inv_bdt_amount"></span>
+                            ৳ <span id="inv_customer_bdt_amount"></span>
                         </td>
                     </tr>
                     <tr style="border-bottom: 1px solid #e5e7eb;">
@@ -1184,21 +1184,21 @@
         try {
             // Get the table
             const table = document.querySelector('.report-table');
-            
+
             if (!table) {
                 alert('Table not found!');
                 return;
             }
-            
+
             // Clone the table to manipulate it
             const clonedTable = table.cloneNode(true);
-        
+
         // Remove the Action column (last column) from header
         const headerRow = clonedTable.querySelector('thead tr');
         if (headerRow.lastElementChild.classList.contains('no-print')) {
             headerRow.removeChild(headerRow.lastElementChild);
         }
-        
+
         // Remove the Action column from all body rows
         const bodyRows = clonedTable.querySelectorAll('tbody tr');
         bodyRows.forEach(row => {
@@ -1206,51 +1206,51 @@
                 row.removeChild(row.lastElementChild);
             }
         });
-        
+
         // Get table HTML
         let tableHTML = clonedTable.outerHTML;
-        
+
         // Create a temporary div to hold the report title
-        const reportTitle = '<h2>Customer Payment Report</h2><p>Generated on: ' + new Date().toLocaleDateString('en-US', { 
-            year: 'numeric', 
-            month: 'long', 
+        const reportTitle = '<h2>Customer Payment Report</h2><p>Generated on: ' + new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
             day: 'numeric',
             hour: '2-digit',
             minute: '2-digit'
         }) + '</p><br>';
-        
+
         const fullHTML = reportTitle + tableHTML;
-        
+
         // Create a Blob with the HTML content
         const blob = new Blob(['\ufeff', fullHTML], {
             type: 'application/vnd.ms-excel'
         });
-        
+
         // Create download link
         const downloadLink = document.createElement('a');
         downloadLink.href = URL.createObjectURL(blob);
-        
+
         // Generate filename with current date
         const date = new Date();
-        const filename = 'Customer_Payment_Report_' + 
-            date.getFullYear() + 
-            ('0' + (date.getMonth() + 1)).slice(-2) + 
-            ('0' + date.getDate()).slice(-2) + 
-            '_' + 
-            ('0' + date.getHours()).slice(-2) + 
-            ('0' + date.getMinutes()).slice(-2) + 
+        const filename = 'Customer_Payment_Report_' +
+            date.getFullYear() +
+            ('0' + (date.getMonth() + 1)).slice(-2) +
+            ('0' + date.getDate()).slice(-2) +
+            '_' +
+            ('0' + date.getHours()).slice(-2) +
+            ('0' + date.getMinutes()).slice(-2) +
             '.xls';
-        
+
         downloadLink.download = filename;
-        
+
         // Trigger download
         document.body.appendChild(downloadLink);
         downloadLink.click();
         document.body.removeChild(downloadLink);
-        
+
         // Show success notification
         showNotification('Excel file downloaded successfully!', 'success');
-        
+
         } catch (error) {
             console.error('Export to Excel failed:', error);
             alert('Failed to export to Excel. Please try again.');
@@ -1281,9 +1281,9 @@
                 <i class="bx bx-check-circle" style="font-size: 1.5rem;"></i>
                 <span>${message}</span>
             `;
-            
+
             document.body.appendChild(notification);
-            
+
             // Auto remove after 3 seconds
             setTimeout(() => {
                 notification.style.animation = 'slideOut 0.3s ease-out';
@@ -1330,47 +1330,47 @@
     function previewInvoice(invoiceNo, customerName, accountNo, bdtRate, bdtAmount, ringgitRate, ringgitAmount, paidAmount, dueAmount, paymentMethod) {
         // Calculate subtotal
         const subtotal = parseFloat(bdtAmount) + parseFloat(ringgitAmount);
-        
+
         // Populate invoice template with formatted numbers
         document.getElementById('inv_invoice_no').textContent = invoiceNo;
         document.getElementById('inv_invoice_no_ref').textContent = invoiceNo;
         document.getElementById('inv_customer_name').textContent = customerName;
         document.getElementById('inv_account_no').textContent = accountNo;
-        
+
         // Populate rate and amount fields
-        document.getElementById('inv_bdt_rate').textContent = formatNumber(bdtRate);
-        document.getElementById('inv_bdt_rate_copy').textContent = formatNumber(bdtRate);
-        document.getElementById('inv_bdt_amount').textContent = formatNumber(bdtAmount);
-        
+        document.getElementById('inv_customer_bdt_rate').textContent = formatNumber(bdtRate);
+        document.getElementById('inv_customer_bdt_rate_copy').textContent = formatNumber(bdtRate);
+        document.getElementById('inv_customer_bdt_amount').textContent = formatNumber(bdtAmount);
+
         document.getElementById('inv_ringgit_rate').textContent = formatNumber(ringgitRate);
         document.getElementById('inv_ringgit_rate_copy').textContent = formatNumber(ringgitRate);
         document.getElementById('inv_ringgit_amount').textContent = formatNumber(ringgitAmount);
-        
+
         // Populate totals
         document.getElementById('inv_subtotal').textContent = formatNumber(subtotal);
         document.getElementById('inv_paid_amount').textContent = formatNumber(paidAmount);
         document.getElementById('inv_due_amount').textContent = formatNumber(dueAmount);
-        
+
         document.getElementById('inv_payment_method').textContent = paymentMethod || 'N/A';
-        
+
         // Set current date
         const now = new Date();
-        const dateOptions = { 
-            year: 'numeric', 
-            month: 'long', 
+        const dateOptions = {
+            year: 'numeric',
+            month: 'long',
             day: 'numeric'
         };
         document.getElementById('inv_date').textContent = now.toLocaleDateString('en-US', dateOptions);
-        
+
         // Show invoice preview by adding body class
         document.body.classList.add('printing-invoice');
-        
+
         // Scroll to top to see the invoice
         window.scrollTo(0, 0);
-        
+
         // Add a close button or message
         const invoiceContainer = document.getElementById('invoiceTemplate');
-        
+
         // Create close button if it doesn't exist
         if (!document.getElementById('closePreview')) {
             const closeBtn = document.createElement('button');
@@ -1390,55 +1390,55 @@
     function printInvoice(invoiceNo, customerName, accountNo, bdtRate, bdtAmount, ringgitRate, ringgitAmount, paidAmount, dueAmount, paymentMethod) {
         // Calculate subtotal
         const subtotal = parseFloat(bdtAmount) + parseFloat(ringgitAmount);
-        
+
         // Populate invoice template with formatted numbers
         document.getElementById('inv_invoice_no').textContent = invoiceNo;
         document.getElementById('inv_invoice_no_ref').textContent = invoiceNo;
         document.getElementById('inv_customer_name').textContent = customerName;
         document.getElementById('inv_account_no').textContent = accountNo;
-        
+
         // Populate rate and amount fields
-        document.getElementById('inv_bdt_rate').textContent = formatNumber(bdtRate);
-        document.getElementById('inv_bdt_rate_copy').textContent = formatNumber(bdtRate);
-        document.getElementById('inv_bdt_amount').textContent = formatNumber(bdtAmount);
-        
+        document.getElementById('inv_customer_bdt_rate').textContent = formatNumber(bdtRate);
+        document.getElementById('inv_customer_bdt_rate_copy').textContent = formatNumber(bdtRate);
+        document.getElementById('inv_customer_bdt_amount').textContent = formatNumber(bdtAmount);
+
         document.getElementById('inv_ringgit_rate').textContent = formatNumber(ringgitRate);
         document.getElementById('inv_ringgit_rate_copy').textContent = formatNumber(ringgitRate);
         document.getElementById('inv_ringgit_amount').textContent = formatNumber(ringgitAmount);
-        
+
         // Populate totals
         document.getElementById('inv_subtotal').textContent = formatNumber(subtotal);
         document.getElementById('inv_paid_amount').textContent = formatNumber(paidAmount);
         document.getElementById('inv_due_amount').textContent = formatNumber(dueAmount);
-        
+
         document.getElementById('inv_payment_method').textContent = paymentMethod || 'N/A';
-        
+
         // Set current date
         const now = new Date();
-        const dateOptions = { 
-            year: 'numeric', 
-            month: 'long', 
+        const dateOptions = {
+            year: 'numeric',
+            month: 'long',
             day: 'numeric'
         };
         document.getElementById('inv_date').textContent = now.toLocaleDateString('en-US', dateOptions);
-        
+
         // Store original title
         const originalTitle = document.title;
-        
+
         // Set document title for print
         document.title = 'Invoice - ' + invoiceNo;
-        
+
         // Add body class to show invoice and hide other content
         document.body.classList.add('printing-invoice');
-        
+
         // Small delay to ensure the template is populated
         setTimeout(function() {
             // Trigger print dialog
             window.print();
-            
+
             // Remove body class after printing
             document.body.classList.remove('printing-invoice');
-            
+
             // Restore original title
             document.title = originalTitle;
         }, 100);
@@ -1453,23 +1453,23 @@
         try {
             // Make sure we're not in invoice printing mode
             document.body.classList.remove('printing-invoice');
-            
+
             // Remove any preview close buttons
             const closeBtn = document.getElementById('closePreview');
             if (closeBtn) {
                 closeBtn.remove();
             }
-            
+
             // Set print date
             const now = new Date();
-            const options = { 
-                year: 'numeric', 
-                month: 'long', 
+            const options = {
+                year: 'numeric',
+                month: 'long',
                 day: 'numeric',
                 hour: '2-digit',
                 minute: '2-digit'
             };
-            
+
             const printDateElement = document.getElementById('printDate');
             if (printDateElement) {
                 printDateElement.textContent = now.toLocaleDateString('en-US', options);
@@ -1486,7 +1486,7 @@
                 try {
                     // Trigger print dialog
                     window.print();
-                    
+
                     // Restore original title
                     document.title = originalTitle;
                 } catch (printError) {
@@ -1515,9 +1515,9 @@
     // Set print date on page load (for quick access)
     document.addEventListener('DOMContentLoaded', function() {
         const now = new Date();
-        const options = { 
-            year: 'numeric', 
-            month: 'long', 
+        const options = {
+            year: 'numeric',
+            month: 'long',
             day: 'numeric',
             hour: '2-digit',
             minute: '2-digit'
