@@ -167,6 +167,7 @@
             font-weight: 600;
             font-size: 16px;
         }
+        /* Mobile Responsive Styles */
         @media (max-width: 768px) {
             .info-label {
                 min-width: 100px;
@@ -174,6 +175,222 @@
             }
             .info-value {
                 font-size: 12px;
+            }
+        }
+
+        /* Mobile Card Layout */
+        .mobile-payment-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #4facfe;
+            position: relative;
+        }
+
+        .mobile-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .mobile-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #495057;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-section {
+            margin-bottom: 20px;
+        }
+
+        .mobile-section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-section-title:hover {
+            transform: translateX(5px);
+        }
+
+        .mobile-section-title.customer-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .mobile-section-title.supplier-section {
+            background: linear-gradient(135deg, #ffa726 0%, #ff6f00 100%);
+        }
+
+        .mobile-section-title i {
+            font-size: 20px;
+        }
+
+        .mobile-section-title .toggle-icon {
+            margin-left: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-section-title.collapsed .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .mobile-section-content {
+            padding: 0 5px;
+        }
+
+        .mobile-form-group {
+            margin-bottom: 15px;
+        }
+
+        .mobile-form-label {
+            display: block;
+            font-weight: 600;
+            color: #6c757d;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .mobile-form-input,
+        .mobile-form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+
+        .mobile-form-input:focus,
+        .mobile-form-select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .mobile-form-input:read-only {
+            background-color: #f8f9fa;
+            cursor: not-allowed;
+        }
+
+        .mobile-row-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px dashed #e9ecef;
+        }
+
+        .mobile-btn-remove {
+            flex: 1;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-btn-remove:active {
+            transform: scale(0.95);
+        }
+
+        .mobile-action-buttons {
+            background: #ffffff;
+            padding: 15px;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+
+        .mobile-action-buttons .btn-add-row,
+        .mobile-action-buttons .btn-submit-all {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 16px;
+            margin: 8px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            touch-action: manipulation;
+        }
+
+        /* Mobile viewport adjustments */
+        @media (max-width: 992px) {
+            .container {
+                padding: 10px !important;
+            }
+            
+            .section-divider {
+                font-size: 14px;
+                padding: 12px;
+                margin: 20px 0 15px 0;
+            }
+            
+            #mobileCardsContainer {
+                padding-bottom: 20px;
+            }
+        }
+
+        /* Smooth scrolling for mobile */
+        @media (max-width: 992px) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+
+        .mobile-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Hide desktop table on mobile, show cards */
+        @media (max-width: 992px) {
+            .desktop-table-view {
+                display: none !important;
+            }
+            
+            .mobile-card-view {
+                display: block !important;
+            }
+        }
+
+        /* Hide mobile cards on desktop, show table */
+        @media (min-width: 993px) {
+            .desktop-table-view {
+                display: block !important;
+            }
+            
+            .mobile-card-view {
+                display: none !important;
             }
         }
         .alert {
@@ -321,44 +538,64 @@
 
                 <form id="paymentOrderForm" method="POST" action="{{ route('payment-order-save-update') }}" enctype="multipart/form-data">
                     @csrf
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-custom" id="paymentTable">
-                            <thead>
-                                <tr>
-                                    <th style="white-space: nowrap;">SL</th>
-                                    <th style="white-space: nowrap;">Customer<br>BDT Rate</th>
-                                    <th style="white-space: nowrap;">Customer<br>Ringgit Rate</th>
-                                    <th style="white-space: nowrap;">Supplier<br>BDT Rate</th>
-                                    <th style="white-space: nowrap;">Supplier<br>Ringgit Rate</th>
-                                    <th style="white-space: nowrap;">Customer<br>Total Ringgit</th>
-                                    <th style="white-space: nowrap;">Customer<br>Total BDT</th>
-                                    <th style="white-space: nowrap;">Supplier<br>Total Ringgit</th>
-                                    <th style="white-space: nowrap;">Supplier<br>Total BDT</th>
-                                    <th style="white-space: nowrap;">Select<br>Customer</th>
-                                    <th style="white-space: nowrap;">Select<br>Supplier</th>
-                                    <th style="white-space: nowrap;">Customer<br>Paid Amount</th>
-                                    <th style="white-space: nowrap;">Supplier<br>Paid Amount</th>
-                                    <th style="white-space: nowrap;">Customer<br>Due Amount</th>
-                                    <th style="white-space: nowrap;">Supplier<br>Due Amount</th>
-                                    <th style="white-space: nowrap;">Customer<br>Payment Method</th>
-                                    <th style="white-space: nowrap;">Supplier<br>Payment Method</th>
-                                    <th style="white-space: nowrap;">Customer<br>Account/Mobile</th>
-                                    <th style="white-space: nowrap;">Supplier<br>Account/Mobile</th>
-                                    <th style="white-space: nowrap;">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="paymentTableBody">
-                                <!-- Rows will be appended here -->
-                            </tbody>
-                        </table>
+                    
+                    <!-- Desktop Table View -->
+                    <div class="desktop-table-view">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-custom" id="paymentTable">
+                                <thead>
+                                    <tr>
+                                        <th style="white-space: nowrap;">SL</th>
+                                        <th style="white-space: nowrap;">Customer<br>BDT Rate</th>
+                                        <th style="white-space: nowrap;">Customer<br>Ringgit Rate</th>
+                                        <th style="white-space: nowrap;">Supplier<br>BDT Rate</th>
+                                        <th style="white-space: nowrap;">Supplier<br>Ringgit Rate</th>
+                                        <th style="white-space: nowrap;">Customer<br>Total Ringgit</th>
+                                        <th style="white-space: nowrap;">Customer<br>Total BDT</th>
+                                        <th style="white-space: nowrap;">Supplier<br>Total Ringgit</th>
+                                        <th style="white-space: nowrap;">Supplier<br>Total BDT</th>
+                                        <th style="white-space: nowrap;">Select<br>Customer</th>
+                                        <th style="white-space: nowrap;">Select<br>Supplier</th>
+                                        <th style="white-space: nowrap;">Customer<br>Paid Amount</th>
+                                        <th style="white-space: nowrap;">Supplier<br>Paid Amount</th>
+                                        <th style="white-space: nowrap;">Customer<br>Due Amount</th>
+                                        <th style="white-space: nowrap;">Supplier<br>Due Amount</th>
+                                        <th style="white-space: nowrap;">Customer<br>Payment Method</th>
+                                        <th style="white-space: nowrap;">Supplier<br>Payment Method</th>
+                                        <th style="white-space: nowrap;">Customer<br>Account/Mobile</th>
+                                        <th style="white-space: nowrap;">Supplier<br>Account/Mobile</th>
+                                        <th style="white-space: nowrap;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="paymentTableBody">
+                                    <!-- Rows will be appended here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <button type="button" class="btn-add-row" id="addRowBtn">
+                                    <i class="bx bx-plus"></i> Add Row
+                                </button>
+                                <button type="submit" class="btn-submit-all ms-2">
+                                    <i class="bx bx-save"></i> Submit All Orders
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="row mt-3">
-                        <div class="col-12">
-                            <button type="button" class="btn-add-row" id="addRowBtn">
-                                <i class="bx bx-plus"></i> Add Row
+                    <!-- Mobile Card View -->
+                    <div class="mobile-card-view" style="display: none;">
+                        <div id="mobileCardsContainer">
+                            <!-- Mobile cards will be appended here -->
+                        </div>
+
+                        <div class="mobile-action-buttons">
+                            <button type="button" class="btn-add-row" id="addRowBtnMobile">
+                                <i class="bx bx-plus"></i> Add New Payment Order
                             </button>
-                            <button type="submit" class="btn-submit-all ms-2">
+                            <button type="submit" class="btn-submit-all">
                                 <i class="bx bx-save"></i> Submit All Orders
                             </button>
                         </div>
@@ -630,14 +867,24 @@
             const supplierInfo = @json($supplier_info);
             const methodInfo = @json($method_info);
 
-            // Function to generate select options for rates
-            function generateRateOptions() {
+            // Cache for last selected rates
+            let lastSelectedRates = {
+                customerBdt: '0',
+                customerRinggit: '0',
+                supplierBdt: '0',
+                supplierRinggit: '0'
+            };
+
+            // Function to generate select options for rates with last selected value
+            function generateRateOptions(selectedBdt = '0', selectedRinggit = '0') {
                 let bdtOptions = '<option value="0">-- Select --</option>';
                 let ringgitOptions = '<option value="0">-- Select --</option>';
 
                 rateInfo.forEach(function(rate) {
-                    bdtOptions += `<option value="${rate.bdt_rate}">${rate.bdt_rate}</option>`;
-                    ringgitOptions += `<option value="${rate.other_rate}">${rate.other_rate}</option>`;
+                    const bdtSelected = rate.bdt_rate == selectedBdt ? 'selected' : '';
+                    const ringgitSelected = rate.other_rate == selectedRinggit ? 'selected' : '';
+                    bdtOptions += `<option value="${rate.bdt_rate}" ${bdtSelected}>${rate.bdt_rate}</option>`;
+                    ringgitOptions += `<option value="${rate.other_rate}" ${ringgitSelected}>${rate.other_rate}</option>`;
                 });
 
                 return { bdt: bdtOptions, ringgit: ringgitOptions };
@@ -673,11 +920,20 @@
             // Function to add a new row
             function addNewRow() {
                 rowCount++;
-                const rateOptions = generateRateOptions();
+                // Generate rate options with cached values
+                const customerRateOptions = {
+                    bdt: generateRateOptions(lastSelectedRates.customerBdt, '0').bdt,
+                    ringgit: generateRateOptions('0', lastSelectedRates.customerRinggit).ringgit
+                };
+                const supplierRateOptions = {
+                    bdt: generateRateOptions(lastSelectedRates.supplierBdt, '0').bdt,
+                    ringgit: generateRateOptions('0', lastSelectedRates.supplierRinggit).ringgit
+                };
                 const customerOptions = generateCustomerOptions();
                 const supplierOptions = generateSupplierOptions();
                 const methodOptions = generateMethodOptions();
 
+                // Desktop Table Row
                 const newRow = `
                     <tr data-row="${rowCount}">
                         <td style="text-align: center; vertical-align: middle;">
@@ -685,22 +941,22 @@
                         </td>
                         <td>
                             <select class="input-table-field customer-bdt-rate" name="customer_bdt_rate[]" data-row="${rowCount}">
-                                ${rateOptions.bdt}
+                                ${customerRateOptions.bdt}
                             </select>
                         </td>
                         <td>
                             <select class="input-table-field customer-ringgit-rate" name="customer_ringgit_rate[]" data-row="${rowCount}">
-                                ${rateOptions.ringgit}
+                                ${customerRateOptions.ringgit}
                             </select>
                         </td>
                         <td>
                             <select class="input-table-field supplier-bdt-rate" name="supplier_bdt_rate[]" data-row="${rowCount}">
-                                ${rateOptions.bdt}
+                                ${supplierRateOptions.bdt}
                             </select>
                         </td>
                         <td>
                             <select class="input-table-field supplier-ringgit-rate" name="supplier_ringgit_rate[]" data-row="${rowCount}">
-                                ${rateOptions.ringgit}
+                                ${supplierRateOptions.ringgit}
                             </select>
                         </td>
                         <td>
@@ -761,31 +1017,193 @@
                     </tr>
                 `;
 
+                // Mobile Card View
+                const mobileCard = `
+                    <div class="mobile-payment-card" data-row="${rowCount}">
+                        <div class="mobile-card-header">
+                            <div class="mobile-card-title">
+                                <i class='bx bx-receipt'></i>
+                                <span>Payment Order #${rowCount}</span>
+                            </div>
+                        </div>
+
+                        <!-- Customer Section -->
+                        <div class="mobile-section">
+                            <div class="mobile-section-title customer-section">
+                                <i class='bx bx-user-circle'></i>
+                                <span>Customer Information</span>
+                            </div>
+                            <div class="mobile-section-content">
+                                <div class="mobile-form-group">
+                                    <label class="mobile-form-label">Select Customer</label>
+                                    <select class="mobile-form-select select-customer" name="customer_id[]" data-row="${rowCount}">
+                                        ${customerOptions}
+                                    </select>
+                                </div>
+
+                                <div class="mobile-grid-2">
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">BDT Rate</label>
+                                        <select class="mobile-form-select customer-bdt-rate" name="customer_bdt_rate[]" data-row="${rowCount}">
+                                            ${customerRateOptions.bdt}
+                                        </select>
+                                    </div>
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Ringgit Rate</label>
+                                        <select class="mobile-form-select customer-ringgit-rate" name="customer_ringgit_rate[]" data-row="${rowCount}">
+                                            ${customerRateOptions.ringgit}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mobile-grid-2">
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Total Ringgit</label>
+                                        <input type="text" class="mobile-form-input customer-total-ringgit" name="customer_total_ringgit[]" data-row="${rowCount}" placeholder="0.00">
+                                    </div>
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Total BDT</label>
+                                        <input type="text" class="mobile-form-input customer-total-bdt" name="customer_total_bdt[]" data-row="${rowCount}" placeholder="0.00">
+                                    </div>
+                                </div>
+
+                                <div class="mobile-grid-2">
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Paid Amount</label>
+                                        <input type="text" class="mobile-form-input customer-paid-amount" name="customer_paid_amount[]" data-row="${rowCount}" placeholder="0.00">
+                                    </div>
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Due Amount</label>
+                                        <input type="text" class="mobile-form-input customer-due-amount" name="customer_due_amount[]" data-row="${rowCount}" placeholder="0.00" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="mobile-form-group">
+                                    <label class="mobile-form-label">Payment Method</label>
+                                    <select class="mobile-form-select customer-payment-method" name="customer_payment_method[]" data-row="${rowCount}">
+                                        ${methodOptions}
+                                    </select>
+                                </div>
+
+                                <div class="mobile-form-group">
+                                    <label class="mobile-form-label">Account/Mobile Number</label>
+                                    <input type="text" class="mobile-form-input customer-account-no" name="customer_account_no[]" data-row="${rowCount}" placeholder="Enter account or mobile number">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Section -->
+                        <div class="mobile-section">
+                            <div class="mobile-section-title supplier-section">
+                                <i class='bx bx-store'></i>
+                                <span>Supplier Information</span>
+                            </div>
+                            <div class="mobile-section-content">
+                                <div class="mobile-form-group">
+                                    <label class="mobile-form-label">Select Supplier</label>
+                                    <select class="mobile-form-select select-supplier" name="supplier_id[]" data-row="${rowCount}">
+                                        ${supplierOptions}
+                                    </select>
+                                </div>
+
+                                <div class="mobile-grid-2">
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">BDT Rate</label>
+                                        <select class="mobile-form-select supplier-bdt-rate" name="supplier_bdt_rate[]" data-row="${rowCount}">
+                                            ${supplierRateOptions.bdt}
+                                        </select>
+                                    </div>
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Ringgit Rate</label>
+                                        <select class="mobile-form-select supplier-ringgit-rate" name="supplier_ringgit_rate[]" data-row="${rowCount}">
+                                            ${supplierRateOptions.ringgit}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mobile-grid-2">
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Total Ringgit</label>
+                                        <input type="text" class="mobile-form-input supplier-total-ringgit" name="supplier_total_ringgit[]" data-row="${rowCount}" placeholder="0.00">
+                                    </div>
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Total BDT</label>
+                                        <input type="text" class="mobile-form-input supplier-total-bdt" name="supplier_total_bdt[]" data-row="${rowCount}" placeholder="0.00">
+                                    </div>
+                                </div>
+
+                                <div class="mobile-grid-2">
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Paid Amount</label>
+                                        <input type="text" class="mobile-form-input supplier-paid-amount" name="supplier_paid_amount[]" data-row="${rowCount}" placeholder="0.00">
+                                    </div>
+                                    <div class="mobile-form-group">
+                                        <label class="mobile-form-label">Due Amount</label>
+                                        <input type="text" class="mobile-form-input supplier-due-amount" name="supplier_due_amount[]" data-row="${rowCount}" placeholder="0.00" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="mobile-form-group">
+                                    <label class="mobile-form-label">Payment Method</label>
+                                    <select class="mobile-form-select supplier-payment-method" name="supplier_payment_method[]" data-row="${rowCount}">
+                                        ${methodOptions}
+                                    </select>
+                                </div>
+
+                                <div class="mobile-form-group">
+                                    <label class="mobile-form-label">Account/Mobile Number</label>
+                                    <input type="text" class="mobile-form-input supplier-account-no" name="supplier_account_no[]" data-row="${rowCount}" placeholder="Enter account or mobile number">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Remove Button -->
+                        <div class="mobile-row-actions">
+                            <button type="button" class="mobile-btn-remove btn-remove-row" data-row="${rowCount}">
+                                <i class="bx bx-trash"></i>
+                                Remove This Order
+                            </button>
+                        </div>
+                    </div>
+                `;
+
                 $('#paymentTableBody').append(newRow);
+                $('#mobileCardsContainer').append(mobileCard);
                 attachRowEventListeners(rowCount);
             }
 
             // Function to attach event listeners to a specific row
             function attachRowEventListeners(rowNum) {
-                const row = $(`tr[data-row="${rowNum}"]`);
+                const desktopRow = $(`tr[data-row="${rowNum}"]`);
+                const mobileCard = $(`.mobile-payment-card[data-row="${rowNum}"]`);
 
-                // Calculate Customer Total BDT when customer ringgit or rate changes
-                row.find('.customer-total-ringgit').on('input', function() {
+                // Customer Total Ringgit input
+                $(`[data-row="${rowNum}"].customer-total-ringgit`).on('input', function() {
+                    const value = $(this).val();
+                    // Sync both views
+                    $(`[data-row="${rowNum}"].customer-total-ringgit`).val(value);
                     calculateCustomerBDT(rowNum);
                 });
 
-                // Calculate Customer Total Ringgit when customer BDT changes
-                row.find('.customer-total-bdt').on('input', function() {
+                // Customer Total BDT input
+                $(`[data-row="${rowNum}"].customer-total-bdt`).on('input', function() {
+                    const value = $(this).val();
+                    // Sync both views
+                    $(`[data-row="${rowNum}"].customer-total-bdt`).val(value);
                     calculateCustomerRinggit(rowNum);
                 });
 
-                // When BDT rate changes, calculate based on which field has a value
-                row.find('.customer-bdt-rate').on('change', function() {
-                    const row = $(`tr[data-row="${rowNum}"]`);
-                    const ringgitVal = parseFloat(row.find('.customer-total-ringgit').val()) || 0;
-                    const bdtVal = parseFloat(row.find('.customer-total-bdt').val()) || 0;
+                // Customer BDT Rate change
+                $(`[data-row="${rowNum}"].customer-bdt-rate`).on('change', function() {
+                    const value = $(this).val();
+                    // Cache the selected rate for next row
+                    lastSelectedRates.customerBdt = value;
+                    // Sync both views
+                    $(`[data-row="${rowNum}"].customer-bdt-rate`).val(value);
                     
-                    // If ringgit has value, calculate BDT; if BDT has value, calculate Ringgit
+                    const ringgitVal = parseFloat($(`[data-row="${rowNum}"].customer-total-ringgit`).first().val()) || 0;
+                    const bdtVal = parseFloat($(`[data-row="${rowNum}"].customer-total-bdt`).first().val()) || 0;
+                    
                     if (ringgitVal > 0) {
                         calculateCustomerBDT(rowNum);
                     } else if (bdtVal > 0) {
@@ -793,23 +1211,38 @@
                     }
                 });
 
-                // Calculate Supplier Total BDT when supplier ringgit changes
-                row.find('.supplier-total-ringgit').on('input', function() {
+                // Customer Ringgit Rate change
+                $(`[data-row="${rowNum}"].customer-ringgit-rate`).on('change', function() {
+                    const value = $(this).val();
+                    // Cache the selected rate for next row
+                    lastSelectedRates.customerRinggit = value;
+                    $(`[data-row="${rowNum}"].customer-ringgit-rate`).val(value);
+                });
+
+                // Supplier Total Ringgit input
+                $(`[data-row="${rowNum}"].supplier-total-ringgit`).on('input', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].supplier-total-ringgit`).val(value);
                     calculateSupplierBDT(rowNum);
                 });
 
-                // Calculate Supplier Total Ringgit when supplier BDT changes
-                row.find('.supplier-total-bdt').on('input', function() {
+                // Supplier Total BDT input
+                $(`[data-row="${rowNum}"].supplier-total-bdt`).on('input', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].supplier-total-bdt`).val(value);
                     calculateSupplierRinggit(rowNum);
                 });
 
-                // When Supplier BDT rate changes, calculate based on which field has a value
-                row.find('.supplier-bdt-rate').on('change', function() {
-                    const row = $(`tr[data-row="${rowNum}"]`);
-                    const ringgitVal = parseFloat(row.find('.supplier-total-ringgit').val()) || 0;
-                    const bdtVal = parseFloat(row.find('.supplier-total-bdt').val()) || 0;
+                // Supplier BDT Rate change
+                $(`[data-row="${rowNum}"].supplier-bdt-rate`).on('change', function() {
+                    const value = $(this).val();
+                    // Cache the selected rate for next row
+                    lastSelectedRates.supplierBdt = value;
+                    $(`[data-row="${rowNum}"].supplier-bdt-rate`).val(value);
                     
-                    // If ringgit has value, calculate BDT; if BDT has value, calculate Ringgit
+                    const ringgitVal = parseFloat($(`[data-row="${rowNum}"].supplier-total-ringgit`).first().val()) || 0;
+                    const bdtVal = parseFloat($(`[data-row="${rowNum}"].supplier-total-bdt`).first().val()) || 0;
+                    
                     if (ringgitVal > 0) {
                         calculateSupplierBDT(rowNum);
                     } else if (bdtVal > 0) {
@@ -817,32 +1250,78 @@
                     }
                 });
 
-                // Calculate Customer Due Amount when paid amount changes
-                row.find('.customer-paid-amount').on('input', function() {
+                // Supplier Ringgit Rate change
+                $(`[data-row="${rowNum}"].supplier-ringgit-rate`).on('change', function() {
+                    const value = $(this).val();
+                    // Cache the selected rate for next row
+                    lastSelectedRates.supplierRinggit = value;
+                    $(`[data-row="${rowNum}"].supplier-ringgit-rate`).val(value);
+                });
+
+                // Customer Paid Amount
+                $(`[data-row="${rowNum}"].customer-paid-amount`).on('input', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].customer-paid-amount`).val(value);
                     calculateCustomerDue(rowNum);
                 });
 
-                // Calculate Supplier Due Amount when paid amount changes
-                row.find('.supplier-paid-amount').on('input', function() {
+                // Supplier Paid Amount
+                $(`[data-row="${rowNum}"].supplier-paid-amount`).on('input', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].supplier-paid-amount`).val(value);
                     calculateSupplierDue(rowNum);
                 });
 
-                // Remove row event
-                row.find('.btn-remove-row').on('click', function() {
-                    row.remove();
+                // Customer/Supplier Selects
+                $(`[data-row="${rowNum}"].select-customer`).on('change', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].select-customer`).val(value);
+                });
+
+                $(`[data-row="${rowNum}"].select-supplier`).on('change', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].select-supplier`).val(value);
+                });
+
+                // Payment Methods
+                $(`[data-row="${rowNum}"].customer-payment-method`).on('change', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].customer-payment-method`).val(value);
+                });
+
+                $(`[data-row="${rowNum}"].supplier-payment-method`).on('change', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].supplier-payment-method`).val(value);
+                });
+
+                // Account Numbers
+                $(`[data-row="${rowNum}"].customer-account-no`).on('input', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].customer-account-no`).val(value);
+                });
+
+                $(`[data-row="${rowNum}"].supplier-account-no`).on('input', function() {
+                    const value = $(this).val();
+                    $(`[data-row="${rowNum}"].supplier-account-no`).val(value);
+                });
+
+                // Remove row event (works for both desktop and mobile)
+                $(`[data-row="${rowNum}"].btn-remove-row`).on('click', function() {
+                    desktopRow.remove();
+                    mobileCard.remove();
                     updateRowNumbers();
                 });
             }
 
             // Calculate Customer Total BDT Amount
             function calculateCustomerBDT(rowNum) {
-                const row = $(`tr[data-row="${rowNum}"]`);
-                const totalRinggit = parseFloat(row.find('.customer-total-ringgit').val()) || 0;
-                const bdtRate = parseFloat(row.find('.customer-bdt-rate').val()) || 0;
+                const totalRinggit = parseFloat($(`[data-row="${rowNum}"].customer-total-ringgit`).first().val()) || 0;
+                const bdtRate = parseFloat($(`[data-row="${rowNum}"].customer-bdt-rate`).first().val()) || 0;
 
                 if (bdtRate > 0 && totalRinggit > 0) {
                     const totalBDT = totalRinggit * bdtRate;
-                    row.find('.customer-total-bdt').val(totalBDT.toFixed(2));
+                    // Update both desktop and mobile views
+                    $(`[data-row="${rowNum}"].customer-total-bdt`).val(totalBDT.toFixed(2));
 
                     // Recalculate due amount
                     calculateCustomerDue(rowNum);
@@ -851,13 +1330,13 @@
 
             // Calculate Customer Total Ringgit Amount from BDT
             function calculateCustomerRinggit(rowNum) {
-                const row = $(`tr[data-row="${rowNum}"]`);
-                const totalBDT = parseFloat(row.find('.customer-total-bdt').val()) || 0;
-                const bdtRate = parseFloat(row.find('.customer-bdt-rate').val()) || 0;
+                const totalBDT = parseFloat($(`[data-row="${rowNum}"].customer-total-bdt`).first().val()) || 0;
+                const bdtRate = parseFloat($(`[data-row="${rowNum}"].customer-bdt-rate`).first().val()) || 0;
 
                 if (bdtRate > 0 && totalBDT > 0) {
                     const totalRinggit = totalBDT / bdtRate;
-                    row.find('.customer-total-ringgit').val(totalRinggit.toFixed(2));
+                    // Update both desktop and mobile views
+                    $(`[data-row="${rowNum}"].customer-total-ringgit`).val(totalRinggit.toFixed(2));
 
                     // Recalculate due amount
                     calculateCustomerDue(rowNum);
@@ -866,13 +1345,13 @@
 
             // Calculate Supplier Total BDT Amount
             function calculateSupplierBDT(rowNum) {
-                const row = $(`tr[data-row="${rowNum}"]`);
-                const totalRinggit = parseFloat(row.find('.supplier-total-ringgit').val()) || 0;
-                const bdtRate = parseFloat(row.find('.supplier-bdt-rate').val()) || 0;
+                const totalRinggit = parseFloat($(`[data-row="${rowNum}"].supplier-total-ringgit`).first().val()) || 0;
+                const bdtRate = parseFloat($(`[data-row="${rowNum}"].supplier-bdt-rate`).first().val()) || 0;
 
                 if (bdtRate > 0 && totalRinggit > 0) {
                     const totalBDT = totalRinggit * bdtRate;
-                    row.find('.supplier-total-bdt').val(totalBDT.toFixed(2));
+                    // Update both desktop and mobile views
+                    $(`[data-row="${rowNum}"].supplier-total-bdt`).val(totalBDT.toFixed(2));
 
                     // Recalculate due amount
                     calculateSupplierDue(rowNum);
@@ -881,13 +1360,13 @@
 
             // Calculate Supplier Total Ringgit Amount from BDT
             function calculateSupplierRinggit(rowNum) {
-                const row = $(`tr[data-row="${rowNum}"]`);
-                const totalBDT = parseFloat(row.find('.supplier-total-bdt').val()) || 0;
-                const bdtRate = parseFloat(row.find('.supplier-bdt-rate').val()) || 0;
+                const totalBDT = parseFloat($(`[data-row="${rowNum}"].supplier-total-bdt`).first().val()) || 0;
+                const bdtRate = parseFloat($(`[data-row="${rowNum}"].supplier-bdt-rate`).first().val()) || 0;
 
                 if (bdtRate > 0 && totalBDT > 0) {
                     const totalRinggit = totalBDT / bdtRate;
-                    row.find('.supplier-total-ringgit').val(totalRinggit.toFixed(2));
+                    // Update both desktop and mobile views
+                    $(`[data-row="${rowNum}"].supplier-total-ringgit`).val(totalRinggit.toFixed(2));
 
                     // Recalculate due amount
                     calculateSupplierDue(rowNum);
@@ -896,34 +1375,52 @@
 
             // Calculate Customer Due Amount
             function calculateCustomerDue(rowNum) {
-                const row = $(`tr[data-row="${rowNum}"]`);
-                const totalBDT = parseFloat(row.find('.customer-total-bdt').val()) || 0;
-                const paidAmount = parseFloat(row.find('.customer-paid-amount').val()) || 0;
+                const totalBDT = parseFloat($(`[data-row="${rowNum}"].customer-total-bdt`).first().val()) || 0;
+                const paidAmount = parseFloat($(`[data-row="${rowNum}"].customer-paid-amount`).first().val()) || 0;
 
                 const dueAmount = totalBDT - paidAmount;
-                row.find('.customer-due-amount').val(dueAmount.toFixed(2));
+                // Update both desktop and mobile views
+                $(`[data-row="${rowNum}"].customer-due-amount`).val(dueAmount.toFixed(2));
             }
 
             // Calculate Supplier Due Amount
             function calculateSupplierDue(rowNum) {
-                const row = $(`tr[data-row="${rowNum}"]`);
-                const totalBDT = parseFloat(row.find('.supplier-total-bdt').val()) || 0;
-                const paidAmount = parseFloat(row.find('.supplier-paid-amount').val()) || 0;
+                const totalBDT = parseFloat($(`[data-row="${rowNum}"].supplier-total-bdt`).first().val()) || 0;
+                const paidAmount = parseFloat($(`[data-row="${rowNum}"].supplier-paid-amount`).first().val()) || 0;
 
                 const dueAmount = totalBDT - paidAmount;
-                row.find('.supplier-due-amount').val(dueAmount.toFixed(2));
+                // Update both desktop and mobile views
+                $(`[data-row="${rowNum}"].supplier-due-amount`).val(dueAmount.toFixed(2));
             }
 
             // Update row numbers after deletion
             function updateRowNumbers() {
+                // Update desktop table row numbers
                 $('#paymentTableBody tr').each(function(index) {
                     $(this).find('.sl-number').text(index + 1);
                 });
+                
+                // Update mobile card numbers
+                $('.mobile-payment-card').each(function(index) {
+                    $(this).find('.mobile-card-title span').text('Payment Order #' + (index + 1));
+                });
             }
 
-            // Add row button click event
+            // Add row button click event (Desktop)
             $('#addRowBtn').on('click', function() {
                 addNewRow();
+            });
+
+            // Add row button click event (Mobile)
+            $('#addRowBtnMobile').on('click', function() {
+                addNewRow();
+                // Scroll to the new card on mobile
+                setTimeout(function() {
+                    const lastCard = $('.mobile-payment-card').last();
+                    if (lastCard.length) {
+                        lastCard[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 100);
             });
 
             // Add first row on page load
